@@ -10,7 +10,6 @@ useHead({
   title: site.name,
   meta: [{ key: 'theme-color', name: 'theme-color', content: color }],
   link: [{ rel: 'icon', href: `${app.baseURL}favicon.ico` }],
-  htmlAttrs: { lang: 'zh-CN' },
   style
 })
 
@@ -21,6 +20,8 @@ useSeoMeta({
 
 <template>
   <UApp :locale="zh_cn" :toaster="appConfig.toaster">
-    <NuxtPage />
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </UApp>
 </template>

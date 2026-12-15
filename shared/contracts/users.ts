@@ -13,8 +13,8 @@ export const userSchema = z.object({
 })
 
 export const loginSchema = z.strictObject({
-  username: z.string().trim().min(1),
-  password: z.string().min(1)
+  username: z.string().trim().min(1).meta({ label: '用户名', controlProps: { autocomplete: 'username' } }),
+  password: z.string().min(1).meta({ label: '密码', controlProps: { type: 'password', autocomplete: 'current-password' } })
 })
 
 export type LoginInput = z.input<typeof loginSchema>

@@ -9,7 +9,7 @@ export function useAuth() {
   function clear() {
     revision.value++
     user.value = null
-    clearNuxtData(key => key.startsWith('users:'))
+    clearNuxtData()
   }
 
   async function login(input: LoginInput) {

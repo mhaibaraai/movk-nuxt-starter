@@ -24,7 +24,7 @@ function setup() {
   return { api, clear, auth: useAuth() }
 }
 
-it('仅展示已授权操作，登出后清除用户状态及列表缓存', async () => {
+it('仅展示已授权操作，登出后清除用户状态及请求缓存', async () => {
   const { api, clear, auth } = setup()
   api.mockResolvedValueOnce(account)
   expect(auth.can('user:list')).toBe(false)
@@ -38,8 +38,7 @@ it('仅展示已授权操作，登出后清除用户状态及列表缓存', asyn
   expect(auth.loggedIn.value).toBe(false)
   expect(auth.can('user:list')).toBe(false)
   expect(clear).toHaveBeenCalledOnce()
-  expect(clear.mock.calls[0]?.[0]('users:1')).toBe(true)
-  expect(clear.mock.calls[0]?.[0]('other')).toBe(false)
+  expect(clear).toHaveBeenCalledWith()
 })
 
 it.each(['logout', 'clear'] as const)('迟到的响应不能撤销 %s', async (action) => {
