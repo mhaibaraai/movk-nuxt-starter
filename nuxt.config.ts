@@ -25,8 +25,10 @@ export default defineNuxtConfig({
     dirs: ['composables/api']
   },
 
-  devtools: {
-    enabled: true
+  devtools: { enabled: false },
+
+  app: {
+    head: { htmlAttrs: { lang: 'zh-CN' } }
   },
 
   css: ['~/assets/css/main.css'],
@@ -36,12 +38,15 @@ export default defineNuxtConfig({
   },
 
   ui: {
+    eslint: true,
     experimental: {
       componentDetection: true
     }
   },
 
   compatibilityDate: '2026-06-30',
+
+  telemetry: false,
 
   eslint: {
     config: {
