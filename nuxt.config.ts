@@ -21,12 +21,14 @@ export default defineNuxtConfig({
     }
   },
 
-  devtools: {
-    enabled: true
+  imports: {
+    dirs: ['composables/api']
   },
 
+  devtools: { enabled: false },
+
   app: {
-    baseURL: process.env.NUXT_APP_BASE_URL || '/'
+    head: { htmlAttrs: { lang: 'zh-CN' } }
   },
 
   css: ['~/assets/css/main.css'],
@@ -36,12 +38,23 @@ export default defineNuxtConfig({
   },
 
   ui: {
+    eslint: true,
     experimental: {
       componentDetection: true
     }
   },
 
+  runtimeConfig: {
+    session: {
+      cookie: {
+        secure: true
+      }
+    }
+  },
+
   compatibilityDate: '2026-06-30',
+
+  telemetry: false,
 
   eslint: {
     config: {
@@ -63,5 +76,11 @@ export default defineNuxtConfig({
 
   image: {
     quality: 80
+  },
+
+  movk: {
+    zod: {
+      locale: 'zh-CN'
+    }
   }
 })
