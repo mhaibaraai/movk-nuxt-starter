@@ -8,7 +8,7 @@ const site = useSiteConfig()
     :description="site.description"
     :links="[{
       label: '开始使用',
-      to: 'https://nuxt.mhaibaraai.cn/docs/getting-started',
+      to: 'https://nuxt.mhaibaraai.me/docs/getting-started',
       target: '_blank',
       trailingIcon: 'i-lucide-arrow-right',
       size: 'xl'

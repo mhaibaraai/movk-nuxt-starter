@@ -2,11 +2,11 @@
 
 简体中文 | [English](./README.en.md)
 
-[![Movk Nuxt](https://img.shields.io/badge/Made%20with-Movk%20Nuxt-00DC82?logo=nuxt&labelColor=020420)](https://nuxt.mhaibaraai.cn)
+[![Movk Nuxt](https://img.shields.io/badge/Made%20with-Movk%20Nuxt-00DC82?logo=nuxt&labelColor=020420)](https://nuxt.mhaibaraai.me)
 
-基于 [Nuxt 4](https://nuxt.com)、[Nuxt UI](https://ui.nuxt.com) 与 [Movk Nuxt](https://nuxt.mhaibaraai.cn) 的最简启动模版：开箱即用的主题、ESLint 与类型检查，支持 Node、Docker 与静态托管三种部署方式。
+基于 [Nuxt 4](https://nuxt.com)、[Nuxt UI](https://ui.nuxt.com) 与 [Movk Nuxt](https://nuxt.mhaibaraai.me) 的最简启动模版：开箱即用的主题、ESLint 与类型检查，支持 Node、Docker 与静态托管三种部署方式。
 
-[在线预览](https://movk-nuxt-starter.vercel.app) · [Movk Nuxt 文档](https://nuxt.mhaibaraai.cn) · [Nuxt UI 文档](https://ui.nuxt.com)
+[在线预览](https://movk-nuxt-starter.vercel.app) · [Movk Nuxt 文档](https://nuxt.mhaibaraai.me) · [Nuxt UI 文档](https://ui.nuxt.com)
 
 ## 快速开始
 
@@ -31,7 +31,24 @@ pnpm dev
 | `pnpm generate` | 构建 SPA 静态产物至 `.output/public` |
 | `pnpm lint` | ESLint 检查 |
 | `pnpm typecheck` | 类型检查 |
+| `pnpm test` | 接口契约与会话测试 |
 | `pnpm clean` | 清理 `node_modules`、`.nuxt`、`.output` 等产物 |
+
+## 接入后端
+
+首页不会主动请求业务接口。示例采用同源 Cookie 会话，接入时按后端协议替换路径和字段。默认端点通过下方环境变量指定，模块默认配置由 Movk 维护。若某个端点直接返回数组或对象，只在该端点设置 `response: { businessCheck: false, unwrap: false }`。
+
+- 在 [shared/contracts/users.ts](./shared/contracts/users.ts) 声明完整字段，按后端发布的 OpenAPI 文件或 Apifox 导出结果核对字段名、必填性和可空性。在浏览器网络面板核对实际发送结果。本地测试无法发现契约本身漏写的后端字段。
+- [useUsers](./app/composables/api/useUsers.ts) 在浏览器调用 `GET /users`，解包后得到用户数组。页面需展示加载和失败状态。开发时通过 `error.value?.data?.response` 查看模块收到的响应体，不要向用户直接展示未经筛选的错误。
+- [useAuth](./app/composables/useAuth.ts) 约定 `POST /login` 和 `GET /session` 解包后返回用户 ID 和权限列表。浏览器进入受保护区域时调用 `refresh()`，用 `can('user:create')` 控制按钮显示。后端负责鉴权和 Cookie 写请求的跨站请求防护。`POST /logout` 结束会话。401 清理本地状态，由调用页提示登录，403 保留会话。
+- 静态部署需要同源代理时，用下方指令替换 [nginx.conf](./nginx.conf) 中 `/api/` 匹配块里的 `return 404`。部署时定义可信上游，保留路径前缀和后端 HTTP 错误。仅在私有凭据、会话转换或数据聚合场景增加 Nuxt 服务端路由。
+
+```nginx
+proxy_pass http://backend;
+proxy_connect_timeout 5s;
+proxy_read_timeout 15s;
+proxy_intercept_errors off;
+```
 
 ## 部署
 

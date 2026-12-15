@@ -2,11 +2,11 @@
 
 [简体中文](./README.md) | English
 
-[![Movk Nuxt](https://img.shields.io/badge/Made%20with-Movk%20Nuxt-00DC82?logo=nuxt&labelColor=020420)](https://nuxt.mhaibaraai.cn)
+[![Movk Nuxt](https://img.shields.io/badge/Made%20with-Movk%20Nuxt-00DC82?logo=nuxt&labelColor=020420)](https://nuxt.mhaibaraai.me)
 
-A minimal starter template for [Nuxt 4](https://nuxt.com), [Nuxt UI](https://ui.nuxt.com) and [Movk Nuxt](https://nuxt.mhaibaraai.cn): theming, ESLint and type checking out of the box, deployable to Node, Docker or static hosting.
+A minimal starter template for [Nuxt 4](https://nuxt.com), [Nuxt UI](https://ui.nuxt.com) and [Movk Nuxt](https://nuxt.mhaibaraai.me): theming, ESLint and type checking out of the box, deployable to Node, Docker or static hosting.
 
-[Live Demo](https://movk-nuxt-starter.vercel.app) · [Movk Nuxt Documentation](https://nuxt.mhaibaraai.cn) · [Nuxt UI Documentation](https://ui.nuxt.com)
+[Live Demo](https://movk-nuxt-starter.vercel.app) · [Movk Nuxt Documentation](https://nuxt.mhaibaraai.me) · [Nuxt UI Documentation](https://ui.nuxt.com)
 
 ## Quick Start
 
@@ -31,7 +31,24 @@ You can also click [Use this template](https://github.com/new?template_name=movk
 | `pnpm generate` | Build the static SPA output to `.output/public` |
 | `pnpm lint` | Run ESLint |
 | `pnpm typecheck` | Run type checking |
+| `pnpm test` | Run contract and session tests |
 | `pnpm clean` | Remove `node_modules`, `.nuxt`, `.output` and other artifacts |
+
+## Connecting a backend
+
+The home page makes no business requests. The examples use a same-origin backend session cookie. Replace the routes and schemas with your backend's contract before using them. Set the default endpoint through the environment variable below. Keep module defaults in Movk. For an endpoint returning bare objects or arrays, set only `response: { businessCheck: false, unwrap: false }` on that endpoint.
+
+- Define all fields in [shared/contracts/users.ts](./shared/contracts/users.ts). Compare field names, required flags and nullability with the published OpenAPI export (including Apifox). Check the serialized query in Network. A passing local test cannot detect fields missing from the local schema.
+- [useUsers](./app/composables/api/useUsers.ts) calls `GET /users` in the browser. The unwrapped result is an array of users. Render pending and error states in the page. Inspect `error.value?.data?.response` locally for the body received by Movk. Never display an unfiltered backend response to end users.
+- [useAuth](./app/composables/useAuth.ts) expects `POST /login` and `GET /session` to return a user ID and permissions after unwrapping. Call `refresh()` when entering an authenticated area in the browser. Use `can('user:create')` for display only. The backend must enforce access and protect cookie-based writes against CSRF. `POST /logout` ends the session. A 401 clears local state. Present sign-in in the calling page. A 403 leaves the session intact.
+- For static hosting, replace the `return 404` in the `/api/` location of [nginx.conf](./nginx.conf) with the proxy directives below. Use a trusted upstream defined by your deployment. Keep the path prefix and original HTTP errors. Use a Nuxt server route only for private credentials, session exchange or aggregation.
+
+```nginx
+proxy_pass http://backend;
+proxy_connect_timeout 5s;
+proxy_read_timeout 15s;
+proxy_intercept_errors off;
+```
 
 ## Deployment
 

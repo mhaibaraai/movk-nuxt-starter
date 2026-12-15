@@ -21,12 +21,12 @@ export default defineNuxtConfig({
     }
   },
 
-  devtools: {
-    enabled: true
+  imports: {
+    dirs: ['composables/api']
   },
 
-  app: {
-    baseURL: process.env.NUXT_APP_BASE_URL || '/'
+  devtools: {
+    enabled: true
   },
 
   css: ['~/assets/css/main.css'],
