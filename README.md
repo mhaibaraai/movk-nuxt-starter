@@ -78,6 +78,7 @@ test/                # Vitest 契约与会话单元测试
 | `NUXT_PUBLIC_MOVK_API_ENDPOINTS_DEFAULT_BASE_URL` | `/api` | 默认后端接口地址（可选） |
 | `NUXT_SITE_URL` | — | 站点正式地址（可选，用于生成完整链接，如 `https://example.com`） |
 | `NUXT_APP_SECRET` | — | 会话加密密钥（仅开启 `movk.api.auth` 会话认证时需要；开发可留空，生产必填，至少 32 位，可用 `openssl rand -base64 32` 生成） |
+| `NUXT_SESSION_COOKIE_SECURE` | `true` | 会话 Cookie `Secure` 标记（开启 `movk.api.auth` 时生效；仅内网 HTTP 部署时设为 `false`） |
 
 > [!IMPORTANT]
 > 真实密钥请在部署环境中注入，不要提交到代码仓库。

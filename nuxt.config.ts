@@ -44,6 +44,14 @@ export default defineNuxtConfig({
     }
   },
 
+  runtimeConfig: {
+    session: {
+      cookie: {
+        secure: true
+      }
+    }
+  },
+
   compatibilityDate: '2026-06-30',
 
   telemetry: false,

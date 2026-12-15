@@ -78,6 +78,7 @@ Copy [`.env.example`](./.env.example) to `.env` for local development. For Docke
 | `NUXT_PUBLIC_MOVK_API_ENDPOINTS_DEFAULT_BASE_URL` | `/api` | Default backend API base URL (optional) |
 | `NUXT_SITE_URL` | — | Public site URL (optional; used for absolute links, e.g. `https://example.com`) |
 | `NUXT_APP_SECRET` | — | Session encryption secret (needed only when `movk.api.auth` session auth is enabled; optional in dev, required in production, at least 32 chars, e.g. `openssl rand -base64 32`) |
+| `NUXT_SESSION_COOKIE_SECURE` | `true` | Session cookie `Secure` flag (applies when `movk.api.auth` is enabled; set `false` only for intranet HTTP) |
 
 > [!IMPORTANT]
 > Inject real secrets in the deployment environment and never commit them to the repository.
