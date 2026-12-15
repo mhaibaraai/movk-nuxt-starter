@@ -68,5 +68,11 @@ export default defineNuxtConfig({
 
   image: {
     quality: 80
+  },
+
+  movk: {
+    zod: {
+      locale: 'zh-CN'
+    }
   }
 })
