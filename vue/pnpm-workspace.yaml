@@ -1,0 +1,7 @@
+minimumReleaseAgeExclude:
+  - '@movk/nuxt@2.0.0-beta.5'
+shellEmulator: true
+trustPolicy: no-downgrade
+allowBuilds:
+  esbuild: false
+  vue-demi: false
