@@ -20,7 +20,7 @@
     "@iconify-json/lucide": "^1.2.166",
     "@iconify-json/simple-icons": "^1.2.107",
     "@movk/core": "^1.5.0",
-    "@movk/nuxt": "^2.0.0-beta.5",
+    "@movk/nuxt": "^2.0.0-beta.6",
     "@nuxt/ui": "^4.13.2",
     "nuxt": "^4.7.1",
     "tailwindcss": "^4.3.5",

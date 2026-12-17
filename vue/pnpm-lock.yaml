@@ -192,8 +192,8 @@ importers:
         specifier: ^1.2.107
         version: 1.2.107
       '@movk/nuxt':
-        specifier: ^2.0.0-beta.5
-        version: 2.0.0-beta.5(43ffebd0f8ca07141cea64bc2dad55fb)
+        specifier: ^2.0.0-beta.6
+        version: 2.0.0-beta.6(43ffebd0f8ca07141cea64bc2dad55fb)
       '@nuxt/ui':
         specifier: ^4.13.2
         version: 4.13.2(fbbfab4e7e279b27a32ad2730f611036)
@@ -1005,8 +1005,8 @@ packages:
     peerDependencies:
       vue: ^3.5.25
 
-  '@movk/nuxt@2.0.0-beta.5':
-    resolution: {integrity: sha512-RITGjkuYnUM2I3kwlORV+LHH5JdvlZ8JpBVROeMawdHDG9B1sz0P+77Zq78v6odRWUhrYxPDjoRTTunDmKPiOA==}
+  '@movk/nuxt@2.0.0-beta.6':
+    resolution: {integrity: sha512-vO4LrfeX/znKu1C/d0usR0hubNLhKX5Z8aeAZMwnnuTKeqZtbMnZ12r7Lmuc7yozCS1oZXyqfNWelo13B5dySA==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@nuxt/ui': '>=4.13.0'
@@ -6063,7 +6063,7 @@ snapshots:
       '@vueuse/core': 15.1.0(vue@3.5.47(typescript@6.0.3))
       vue: 3.5.47(typescript@6.0.3)
 
-  '@movk/nuxt@2.0.0-beta.5(43ffebd0f8ca07141cea64bc2dad55fb)':
+  '@movk/nuxt@2.0.0-beta.6(43ffebd0f8ca07141cea64bc2dad55fb)':
     dependencies:
       '@internationalized/date': 3.12.4
       '@movk/core': 1.5.0(vue@3.5.47(typescript@6.0.3))

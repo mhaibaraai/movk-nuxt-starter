@@ -1,5 +1,5 @@
 minimumReleaseAgeExclude:
-  - '@movk/nuxt@2.0.0-beta.5'
+  - '@movk/nuxt@2.0.0-beta.6'
 shellEmulator: true
 trustPolicy: no-downgrade
 allowBuilds:

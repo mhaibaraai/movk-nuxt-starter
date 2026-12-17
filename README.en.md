@@ -30,7 +30,7 @@ pnpm install
 pnpm dev
 ```
 
-> Note: The `vue/` template targets `@movk/nuxt@^2.0.0-beta.5` with `movk({ api: true })` enabled, sharing the same Zod contract, auth callbacks, and `useClientApiFetch` pattern as the Nuxt starter.
+> Note: The `vue/` template targets `@movk/nuxt@^2.0.0-beta.6` with `movk({ api: true })` enabled, sharing the same Zod contract, auth callbacks, and `useClientApiFetch` pattern as the Nuxt starter.
 
 You can also click [Use this template](https://github.com/new?template_name=movk-nuxt-starter&template_owner=mhaibaraai) on GitHub. Update `name` and `description` in `package.json` for your own project; the site title and description update automatically.
 
