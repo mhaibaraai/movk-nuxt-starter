@@ -6,4 +6,4 @@ allowBuilds:
   unrs-resolver: false
   vue-demi: false
 minimumReleaseAgeExclude:
-  - '@movk/nuxt@2.0.0-beta.4'
+  - '@movk/nuxt@2.0.0-beta.6'

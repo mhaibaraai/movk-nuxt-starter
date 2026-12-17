@@ -10,6 +10,8 @@
 
 ## 快速开始
 
+### Nuxt 4 模板（根目录）
+
 ```bash
 npm create nuxt@latest -- -t gh:mhaibaraai/movk-nuxt-starter
 ```
@@ -18,6 +20,17 @@ npm create nuxt@latest -- -t gh:mhaibaraai/movk-nuxt-starter
 pnpm install
 pnpm dev
 ```
+
+### Vite + Vue 3 模板（`vue/`）
+
+```bash
+npx giget@latest gh:mhaibaraai/movk-nuxt-starter/vue my-app
+cd my-app
+pnpm install
+pnpm dev
+```
+
+> 注：`vue/` 模板基于 `@movk/nuxt@^2.0.0-beta.6`，已开启 `movk({ api: true })`，与 Nuxt 版共享同一套 Zod 契约、认证回调与 `useClientApiFetch` 范式。
 
 也可以在 GitHub 上点击 [Use this template](https://github.com/new?template_name=movk-nuxt-starter&template_owner=mhaibaraai) 创建仓库。替换为自己的项目时，只需修改 `package.json` 的 `name` 与 `description`，站点标题与描述会随之更新。
 
